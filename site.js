@@ -1,4 +1,4 @@
-// BatCH site: one page, four views (Home, History, Roster, Batchillion) switched by the URL hash,
+// BatCH site: one page, five views (Home, History, Roster, Batchillion, Goals) switched by the URL hash,
 // so the footer music keeps playing between them. Data lives in data.js.
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -49,7 +49,7 @@
   }).join("");
 
   // ---- Views
-  const VIEWS = ["home", "history", "roster", "batchillion"];
+  const VIEWS = ["home", "history", "roster", "batchillion", "goals"];
   const header = document.querySelector("header.jersey");
   function show(first) {
     const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
