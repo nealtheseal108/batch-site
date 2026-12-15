@@ -433,6 +433,13 @@ a.btn { text-decoration: none; display: inline-block; }
 /* USAU tab: numbered steps */
 .steps { margin: 0 0 14px; padding-left: 1.3em; font-size: 17px; line-height: 1.5; max-width: 66ch; }
 .steps li { margin: 0 0 8px; }
-#view-dues .cta-row { margin: 6px 0 18px; }
-#view-dues .btn { white-space: normal; }
-.zelle-qr { display: block; width: 200px; max-width: 100%; height: auto; image-rendering: pixelated; background: #fff; padding: 8px; border-radius: 8px; }
+/* Dues tab: one card per payment app */
+.pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+.pay-card { display: flex; flex-direction: column; gap: 12px; padding: 18px; border: 3px solid var(--navy); border-radius: 14px; background: var(--white); box-shadow: 4px 4px 0 var(--navy); min-width: 0; }
+.pay-name { margin: 0; font: 800 13px/1 var(--num); letter-spacing: .24em; text-transform: uppercase; color: var(--navy); }
+.pay-handle { margin: -4px 0 0; font-size: 20px; font-weight: 700; color: var(--navy); overflow-wrap: anywhere; user-select: all; }
+.pay-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.pay-btns .btn { flex: 1 1 0; text-align: center; white-space: nowrap; }
+.pay-qr { display: flex; align-items: center; gap: 14px; }
+.pay-qr p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--navy); }
+.zelle-qr { flex: none; width: 112px; height: 112px; image-rendering: pixelated; }
