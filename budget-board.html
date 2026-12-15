@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BatCH Budget Board</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#eef2f6; --surface:#ffffff; --surface-2:#f6f9fc;
+  --ink:#16212b; --muted:#5a6774; --faint:#8595a3; --line:#dde5ed;
+  --accent:#2f7fb5; --accent-soft:#e6f1f9;
+  --good:#1f9d6b; --good-soft:#e4f5ee; --bad:#cf4257; --bad-soft:#fbe8ec; --warn:#c98a00;
+  --fall:#c9721f; --fall-soft:#fbeee0; --spring:#2f9e6b; --spring-soft:#e5f4ec;
+  --shadow:0 1px 2px rgba(20,35,50,.06),0 6px 20px rgba(20,35,50,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0d141b; --surface:#141f29; --surface-2:#1a2733;
+  --ink:#e8eef4; --muted:#9aabba; --faint:#6d7e8d; --line:#26333f;
+  --accent:#6bb4e2; --accent-soft:#1a2c39;
+  --good:#43c98d; --good-soft:#12352a; --bad:#f0728a; --bad-soft:#3a1620; --warn:#e6b800;
+  --fall:#e59a4f; --fall-soft:#33260f; --spring:#57c493; --spring-soft:#123124;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --ground:#0d141b; --surface:#141f29; --surface-2:#1a2733;
+  --ink:#e8eef4; --muted:#9aabba; --faint:#6d7e8d; --line:#26333f;
+  --accent:#6bb4e2; --accent-soft:#1a2c39;
+  --good:#43c98d; --good-soft:#12352a; --bad:#f0728a; --bad-soft:#3a1620; --warn:#e6b800;
+  --fall:#e59a4f; --fall-soft:#33260f; --spring:#57c493; --spring-soft:#123124;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;
+  -webkit-font-smoothing:antialiased;}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+header.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 16px;margin-bottom:4px}
+header.top h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em}
+.tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:999px}
+.sub{color:var(--muted);font-size:14.5px;margin:2px 0 12px;max-width:60ch}
+.assume{font-size:13px;color:var(--ink);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);
+  border-radius:9px;padding:9px 13px;margin:0 0 22px;display:inline-block}
+.assume b{font-family:"IBM Plex Mono";font-weight:600}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:15px 16px;box-shadow:var(--shadow)}
+.card .lab{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.card .val{font-family:"IBM Plex Mono";font-weight:600;font-size:26px;letter-spacing:-.01em;margin-top:6px;font-variant-numeric:tabular-nums}
+.card .note{font-size:12px;color:var(--muted);margin-top:3px}
+.card.hero{grid-column:span 1}
+.card.hero .val{font-size:30px}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.card.state-pos{background:var(--good-soft);border-color:transparent}
+.card.state-neg{background:var(--bad-soft);border-color:transparent}
+
+/* controls */
+.controls{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:18px 18px 16px;box-shadow:var(--shadow);margin-bottom:24px}
+.controls .row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-end}
+.slider-block{flex:1 1 340px;min-width:280px}
+.slider-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.slider-head .lab{font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.slider-head .cur{font-family:"IBM Plex Mono";font-weight:600;font-size:20px}
+input[type=range]{width:100%;height:26px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;
+  background:linear-gradient(90deg,var(--accent) var(--fill,30%),var(--line) var(--fill,30%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:999px;background:var(--accent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;
+  margin-top:-7px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.breakeven{font-size:12.5px;color:var(--muted);margin-top:9px}
+.breakeven b{color:var(--ink);font-family:"IBM Plex Mono"}
+.num-field{display:flex;flex-direction:column;gap:5px}
+.num-field label{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
+.num-field input{width:104px;font-family:"IBM Plex Mono";font-size:15px;font-weight:500;color:var(--ink);
+  background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.num-field input:focus-visible,select:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.spon-wrap{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.spon-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
+.spon-total-lab{color:var(--faint);font-size:11.5px;letter-spacing:0;text-transform:none}
+.spon-total-lab b{color:var(--good)}
+.spon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:11px}
+.spon-item{display:flex;flex-direction:column;gap:4px}
+.spon-item label{font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spon-item input{font-family:"IBM Plex Mono";font-size:14px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:6px 9px;width:100%}
+.spon-item input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.spon-item.prospect input{border-style:dashed}
+
+/* tables */
+.season{margin-top:26px}
+.season-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.season-head h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.chip{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.chip.fall{color:var(--fall);background:var(--fall-soft)}
+.chip.spring{color:var(--spring);background:var(--spring-soft)}
+.season-head .cost{margin-left:auto;font-family:"IBM Plex Mono";font-weight:600;color:var(--muted);font-size:14px}
+.season-head .cost b{color:var(--ink)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);
+  text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface-2)}
+th.r,td.r{text-align:right}
+td{padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background .15s}
+tr.on{background:linear-gradient(90deg,var(--good-soft),transparent 60%)}
+tr.on td:first-child{box-shadow:inset 3px 0 0 var(--good)}
+tr.off{opacity:.62}
+.tname{font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.meta{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.tnote{color:var(--faint);font-size:11.5px;margin-top:2px;white-space:normal}
+.badge{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.badge.lock{color:var(--accent);background:var(--accent-soft)}
+.badge.conf{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent)}
+.badge.est{color:var(--muted);background:var(--surface-2);border:1px solid var(--line)}
+.money{font-family:"IBM Plex Mono";font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{font-family:"IBM Plex Mono";font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rankpill{font-family:"IBM Plex Mono";font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* Go select */
+select.go{font-family:"IBM Plex Sans";font-weight:600;font-size:13px;padding:5px 26px 5px 10px;border-radius:8px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select.go[data-v="Yes"]{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,var(--line));background-color:var(--good-soft)}
+select.go[data-v="No"]{color:var(--muted)}
+
+.legend{margin-top:26px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);line-height:1.6}
+footer a{color:var(--accent)}
+.reset{font:inherit;font-size:12.5px;color:var(--accent);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.cards{grid-template-columns:1fr 1fr}.card .val{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>BatCH Budget Board</h1>
+    <span class="tag">Fall 2026 · Spring 2027</span>
+  </header>
+  <p class="sub">Flip each tournament <b>Yes / No</b> and slide the dues to watch the year-end surplus move. Men's only, within 5h30m of Chapel Hill. Fall is done: those rows are what was actually paid (team bank account, plus one estimate for Hucksgiving lodging). UNC's fall reimbursement allowance was $3,250; spring's isn't confirmed. Edit sponsors below.</p>
+  <p class="assume">Hotel assumption: <b>$110 per room / night × 5 rooms per night</b> × nights per tournament. Home &amp; commutable events = $0.</p>
+
+  <div class="cards">
+    <div class="card"><div class="lab">Total cost</div><div class="val mono" id="c-cost">—</div><div class="note" id="c-count">—</div></div>
+    <div class="card"><div class="lab">Reimbursement</div><div class="val mono" id="c-reimb">—</div><div class="note">fall + spring</div></div>
+    <div class="card"><div class="lab">Dues + sponsorship</div><div class="val mono" id="c-in">—</div><div class="note" id="c-innote">—</div></div>
+    <div class="card hero" id="c-surplus-card"><div class="lab">Surplus (vs last yr)</div><div class="val mono" id="c-surplus">—</div><div class="note" id="c-status">—</div></div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <div class="slider-block">
+        <div class="slider-head">
+          <span class="lab">Dues per player · per semester</span>
+          <span class="cur mono" id="dues-cur">$75</span>
+        </div>
+        <input type="range" id="dues" min="0" max="300" step="5" value="75">
+        <div class="breakeven">Break-even is <b id="be">—</b>/player/sem at this slate. Dues collected/yr: <b id="dues-total" class="mono">—</b> (× 2 semesters).</div>
+      </div>
+      <div class="num-field"><label for="players">Players</label><input type="number" id="players" value="25" min="1" step="1"></div>
+      <div class="num-field"><label for="bal">Start balance</label><input type="number" id="bal" value="2241" step="1"></div>
+      <div class="num-field"><label for="cap">Reimb / sem.</label><input type="number" id="cap" value="1800" min="1800" max="2500" step="50"></div>
+    </div>
+    <div class="spon-wrap">
+      <div class="spon-head"><span>Sponsors &amp; inflows</span><span class="spon-total-lab">total <b class="mono" id="spon-total">—</b></span></div>
+      <div class="spon-grid" id="spon-grid"></div>
+    </div>
+  </div>
+
+  <section class="season">
+    <div class="season-head"><h2>Fall 2026</h2><span class="chip fall">Sep – Nov · done</span><span class="cost">selected <b class="mono" id="fall-cost">—</b></span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Go?</th><th>Tournament</th><th>When · where</th><th class="r">Fee</th><th class="r">Lodging</th><th class="r">Total</th><th>Field strength</th></tr></thead>
+      <tbody id="fall-body"></tbody>
+    </table></div>
+  </section>
+
+  <section class="season">
+    <div class="season-head"><h2>Spring 2027</h2><span class="chip spring">Jan – May · +$50 infl.</span><span class="cost">selected <b class="mono" id="spring-cost">—</b></span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Go?</th><th>Tournament</th><th>When · where</th><th class="r">Fee</th><th class="r">Lodging</th><th class="r">Total</th><th>Field strength</th></tr></thead>
+      <tbody id="spring-body"></tbody>
+    </table></div>
+  </section>
+
+  <div class="legend">
+    <span class="k"><span class="sw" style="background:var(--good)"></span> attending</span>
+    <span class="k"><span class="badge est">Est.</span> fee estimated</span>
+    <span class="k">Lodging = $110/nt × 5 rooms × nights. 1 night (no Fri hotel) for any drive ≤2h15 — plus DUFF's; $0 home/commute</span>
+  </div>
+
+  <footer>
+    Mirrors your Google Sheet — <button class="reset" id="reset">reset to the sheet's defaults</button>. Field strength = D-I projected national rank (Ultiworld, thru May 4); lower is stronger, BatCH projects ~94. Your changes here stay on this device and don't write back to the sheet.
+  </footer>
+</div>
+
+<script>
+const DATA=[
+ {n:"Bank Run",s:"F",d:"Sep 19–20",loc:"Charlotte, NC",dr:"2h13",fee:300,lod:625.13,oth:0,go:1,b:"paid",note:"paid · hotels $625.13"},
+ {n:"Bare Bones",s:"F",d:"Oct 3–4",loc:"Charlotte, NC",dr:"2h13",fee:350,lod:332.35,oth:0,go:1,b:"paid",note:"paid · 3 hotel rooms $332.35 (paid by a player, owed back)"},
+ {n:"Fall Easterns",s:"F",d:"Oct 16–18",loc:"Wilmington, NC",dr:"2h31",fee:450,lod:1440.75,oth:0,go:1,b:"paid",note:"paid · Airbnb $1,440.75"},
+ {n:"DUFF's Hucksgiving",s:"F",d:"Nov 14–15",loc:"Davidson, NC",dr:"2h39",fee:215,lod:315,oth:0,go:1,b:"paid",note:"fee paid Nov 13 · lodging est. $290–340 (no bank record yet)"},
+ {n:"Brickyard Brawl",s:"F",d:"Oct 3–4",loc:"Raleigh, NC",dr:"39 min",fee:450,lod:0,oth:0,go:0,note:"cancelled · $450 fee paid Aug 26, refund requested"},
+ {n:"Carolina Kickoff",s:"S",d:"Jan 30–31",loc:"Chapel Hill (home)",dr:"~0",fee:550,lod:0,oth:50,go:1,note:"home · $550 fee (refunded if cancelled)"},
+ {n:"Commonwealth Cup",s:"S",d:"Late Feb",loc:"Axton, VA",dr:"2h00",fee:595,lod:550,oth:50,go:1,note:"1 night · great option: Airbnb $600, 14 min from fields"},
+ {n:"Atlantic Coast Open",s:"S",d:"Mid Mar",loc:"Axton, VA",dr:"1h45",fee:595,lod:550,oth:50,go:1,b:"lock",rank:"strong",note:"competitive 4th · Men's A ($495 dev option)"},
+ {n:"D3 Easterns",s:"S",d:"Late Mar",loc:"Wilmington, NC",dr:"2h27",fee:500,lod:1100,oth:50,go:1,b:"lock",note:"premier D-III · FINALIZED"},
+ {n:"Needle in a Ho-Stack",s:"S",d:"Late Mar",loc:"Charlotte, NC",dr:"2h20",fee:350,lod:1100,oth:50,go:0,b:"conf",note:"off"},
+ {n:"FishBowl",s:"S",d:"Late Feb",loc:"Harrisonburg, VA",dr:"4h00",fee:300,lod:1100,oth:50,go:0,note:"developmental — not going"},
+ {n:"Sectionals (AC Dev)",s:"S",d:"Mid Apr",loc:"Axton, VA",dr:"1h50",fee:500,lod:550,oth:50,go:1,b:"lock",note:"series · 1 night (≤2h15)"},
+ {n:"Regionals (AC D-1)",s:"S",d:"Early May",loc:"Glen Allen, VA",dr:"3h00",fee:500,lod:1100,oth:50,go:1,b:"lock",rank:"seeded",note:"series · qualified"}
+];
+const SPON=[{n:"Techsoft (spring)"},{n:"Ky's dad"},{n:"KHOT Attorneys"},{n:"Batch Bash (hosting profit)"},{n:"Prospect 1",p:1},{n:"Prospect 2",p:1},{n:"Prospect 3",p:1},{n:"Prospect 4",p:1}];
+const SPON_DEFAULT=[1000,500,500,500,0,0,0,0];
+const KEY="batch-budget-v5";
+const $=id=>document.getElementById(id);
+const usd=n=>"$"+n.toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const money=n=>(n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString();
+
+let state;
+function load(){
+  let saved=null; try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  state=saved||{go:DATA.map(t=>t.go),dues:65,players:34,bal:2241,spon:SPON_DEFAULT.slice(),cap:3250};
+  if(!Array.isArray(state.go)||state.go.length!==DATA.length)state.go=DATA.map(t=>t.go);
+  if(!Array.isArray(state.spon)||state.spon.length!==SPON.length)state.spon=SPON_DEFAULT.slice();
+}
+function renderSpon(){
+  $("spon-grid").innerHTML=SPON.map((s,i)=>`<div class="spon-item${s.p?' prospect':''}"><label title="${s.n}">${s.n}</label><input type="number" data-si="${i}" value="${state.spon[i]}" min="0" step="50"></div>`).join("");
+  document.querySelectorAll("[data-si]").forEach(inp=>inp.addEventListener("input",e=>{state.spon[+e.target.dataset.si]=+e.target.value||0;save();compute();}));
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+function rowHTML(t,i){
+  const on=state.go[i];
+  const badge=t.b==="est"?'<span class="badge est">Est.</span>':t.b==="paid"?'<span class="badge">Paid</span>':'';
+  const tot=on?(t.fee+t.lod+t.oth):0;
+  const rk=t.rank==="seeded"?"regional seeds":t.rank==="strong"?"strong field":"avg rank "+t.rank;
+  const strength=t.rank?('<span class="rankpill">'+rk+'</span>'):'<span class="rankpill" style="color:var(--faint)">—</span>';
+  return `<tr class="${on?'on':'off'}">
+    <td><select class="go" data-i="${i}" data-v="${on?'Yes':'No'}"><option value="1"${on?' selected':''}>Yes</option><option value="0"${on?'':' selected'}>No</option></select></td>
+    <td><div class="tname">${t.n} ${badge}</div>${t.note?`<div class="tnote">${t.note}</div>`:''}</td>
+    <td><div class="meta">${t.d}</div><div class="meta" style="color:var(--faint)">${t.loc} · ${t.dr}</div></td>
+    <td class="r money">${usd(t.fee)}</td>
+    <td class="r money">${t.lod?usd(t.lod):'<span style=color:var(--faint)>—</span>'}</td>
+    <td class="r total">${on?usd(tot):'<span style=color:var(--faint)>—</span>'}</td>
+    <td>${strength}</td></tr>`;
+}
+function render(){
+  $("fall-body").innerHTML=DATA.map((t,i)=>t.s==="F"?rowHTML(t,i):"").join("");
+  $("spring-body").innerHTML=DATA.map((t,i)=>t.s==="S"?rowHTML(t,i):"").join("");
+  document.querySelectorAll("select.go").forEach(sel=>sel.addEventListener("change",e=>{
+    state.go[+e.target.dataset.i]=+e.target.value?1:0;save();compute();render();
+  }));
+}
+function compute(){
+  let fall=0,spring=0;
+  DATA.forEach((t,i)=>{if(state.go[i]){const c=t.fee+t.lod+t.oth;t.s==="F"?fall+=c:spring+=c;}});
+  const cap=+state.cap||0, players=+state.players||0, dues=(+state.dues||0)*players*2;
+  const spon=state.spon.reduce((a,b)=>a+(+b||0),0), bal=+state.bal||0;
+  const reimb=cap*2;
+  const cost=fall+spring;
+  $("spon-total").textContent=money(spon);
+  const surplus=dues+spon+reimb-cost;
+  const nSel=state.go.filter(Boolean).length;
+  $("fall-cost").textContent=money(fall);
+  $("spring-cost").textContent=money(spring);
+  $("c-cost").textContent=money(cost);
+  $("c-count").textContent=nSel+" tournament"+(nSel!==1?"s":"")+" selected";
+  $("c-reimb").textContent=money(reimb);
+  $("c-in").textContent=money(dues+spon);
+  $("c-innote").textContent="$"+(+state.dues||0)+"/player/sem × 2 sems + sponsors";
+  const sc=$("c-surplus"); sc.textContent=money(surplus);
+  sc.className="val mono "+(surplus>=0?"pos":"neg");
+  $("c-status").textContent=(surplus>=0?"growing savings":"drawing down")+" · ends at "+money(bal+surplus);
+  const card=$("c-surplus-card"); card.className="card hero "+(surplus>=0?"state-pos":"state-neg");
+  const be=(cost-spon-reimb)/((players||1)*2);
+  $("be").textContent="$"+Math.max(0,Math.ceil(be))+"";
+  $("dues-total").textContent=money(dues);
+  $("dues-cur").textContent="$"+(+state.dues||0);
+  const f=Math.min(100,Math.max(0,(+state.dues)/300*100));
+  $("dues").style.setProperty("--fill",f+"%");
+}
+function bind(){
+  $("dues").addEventListener("input",e=>{state.dues=+e.target.value;save();compute()});
+  [["players","players"],["bal","bal"],["cap","cap"]].forEach(([id,k])=>{
+    $(id).addEventListener("input",e=>{state[k]=+e.target.value;save();compute()});
+  });
+  $("reset").addEventListener("click",()=>{
+    try{localStorage.removeItem(KEY)}catch(e){}
+    state={go:DATA.map(t=>t.go),dues:75,players:25,bal:2241,spon:SPON_DEFAULT.slice(),cap:1800};
+    $("dues").value=75;$("players").value=25;$("bal").value=2241;$("cap").value=1800;
+    save();render();renderSpon();compute();
+  });
+}
+load();
+$("dues").value=state.dues;$("players").value=state.players;$("bal").value=state.bal;$("cap").value=state.cap;
+render();renderSpon();bind();compute();
+</script>
+</body>
+</html>
