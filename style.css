@@ -443,3 +443,8 @@ a.btn { text-decoration: none; display: inline-block; }
 .pay-qr { display: flex; align-items: center; gap: 14px; }
 .pay-qr p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--navy); }
 .zelle-qr { flex: none; width: 112px; height: 112px; image-rendering: pixelated; }
+/* USAU tab: deadline banner */
+.deadline-box { border: 3px solid var(--navy); background: var(--navy); color: var(--white); border-radius: 12px; padding: 14px 18px; margin: 6px 0 18px; }
+.deadline-box p { margin: 0; color: var(--white); font-size: 16px; line-height: 1.45; }
+.deadline-box .deadline-date { font: 800 22px/1.1 var(--num); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+ul.steps { list-style: disc; }
