@@ -435,3 +435,4 @@ a.btn { text-decoration: none; display: inline-block; }
 .steps li { margin: 0 0 8px; }
 #view-dues .cta-row { margin: 6px 0 18px; }
 #view-dues .btn { white-space: normal; }
+.zelle-qr { display: block; width: 200px; max-width: 100%; height: auto; image-rendering: pixelated; background: #fff; padding: 8px; border-radius: 8px; }
