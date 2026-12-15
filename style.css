@@ -429,3 +429,9 @@ a.btn { text-decoration: none; display: inline-block; }
 
 /* Goals view: embedded Google Form */
 .form-embed { display: block; width: 100%; height: max(560px, calc(100dvh - 180px)); border: 0; border-radius: 10px; background: #fff; }
+
+/* USAU tab: numbered steps */
+.steps { margin: 0 0 14px; padding-left: 1.3em; font-size: 17px; line-height: 1.5; max-width: 66ch; }
+.steps li { margin: 0 0 8px; }
+#view-dues .cta-row { margin: 6px 0 18px; }
+#view-dues .btn { white-space: normal; }

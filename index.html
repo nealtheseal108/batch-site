@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800;900&family=Bitter:ital,wght@1,700;1,800&family=Saira+Extra+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <!-- one dogwood (NC state flower) drawing, reused for the header flower and the corner flowers -->
@@ -61,6 +61,8 @@
   <a href="#roster" data-view="roster">Roster</a>
   <a href="#batchillion" data-view="batchillion">Batchillion</a>
   <a href="#goals" data-view="goals">Goals</a>
+  <a href="#dues" data-view="dues">Dues</a>
+  <a href="#usau" data-view="usau">USAU</a>
 </nav>
 
 <main class="stage site">
@@ -144,6 +146,39 @@
     <iframe class="form-embed" id="goalsForm" title="BatCH Fall Review + Spring Goals form" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSfRsVZTzQ8FknSuaMBaxIxVcEyus81I5mvSvraMlPNfVu34sA/viewform?embedded=true">Loading…</iframe>
   </section>
 
+  <!-- DUES -->
+  <section class="view card" id="view-dues" data-view="dues" aria-labelledby="duesTitle">
+    <p class="kicker">Dues</p>
+    <h2 class="prompt" id="duesTitle">Pay your <em>dues</em>.</h2>
+    <p class="lead">Dues are $65 for fall and $65 for spring.</p>
+    <p class="cta-row"><a class="btn big" href="https://venmo.com/?txn=pay&amp;audience=private&amp;recipients=UNCBatchTemp&amp;amount=65&amp;note=BatCH%20fall%20dues">Venmo fall dues $65</a><a class="btn big" href="https://venmo.com/?txn=pay&amp;audience=private&amp;recipients=UNCBatchTemp&amp;amount=65&amp;note=BatCH%20spring%20dues">Venmo spring dues $65</a></p>
+    <ul class="facts">
+      <li><span>Venmo</span><div>@UNCBatchTemp</div></li>
+      <li><span>Zelle</span><div>uncbatch@gmail.com</div></li>
+    </ul>
+  </section>
+
+  <!-- USAU REGISTRATION -->
+  <section class="view card" id="view-usau" data-view="usau" aria-labelledby="usauTitle">
+    <p class="kicker">USA Ultimate</p>
+    <h2 class="prompt" id="usauTitle">College player <em>registration</em>.</h2>
+    <p class="lead">To play in the spring college series, every player needs a current USA Ultimate membership and a signed waiver, and has to be on the team's registrar-verified roster.</p>
+    <h3 class="sec">What you do</h3>
+    <ol class="steps">
+      <li>Make a USA Ultimate online account at <a class="linkish" href="https://usaultimate.org">usaultimate.org</a>. You can't be added to the roster without one.</li>
+      <li>Buy or renew your USA Ultimate membership and sign the waiver in that account. You can't be added to the series roster until both are current.</li>
+      <li>Tell the captains once you're done so they can add you to the team roster.</li>
+    </ol>
+    <h3 class="sec">Deadlines</h3>
+    <p class="lead">USA Ultimate hasn't posted the 2027 dates yet. Last spring's were:</p>
+    <ul class="facts">
+      <li><span>March 11, 2026</span><div>Team roster, verified by the UNC registrar, due to USA Ultimate</div></li>
+      <li><span>March 25, 2026</span><div>Every player's membership and waiver must be current</div></li>
+      <li><span>April 1, 2026</span><div>Postseason roster locked: no players added after this</div></li>
+    </ul>
+    <p class="hint small-note">Source: <a class="linkish" href="https://usaultimate.org/college/guidelines-and-registration/">USA Ultimate College Guidelines &amp; Registration</a>.</p>
+  </section>
+
 </main>
 
 <footer class="foot">
@@ -173,7 +208,7 @@
 <div id="ythost" aria-hidden="true"></div>
 
 <script src="data.js?v=5"></script>
-<script src="site.js?v=5"></script>
+<script src="site.js?v=6"></script>
 <script src="config.js?v=5"></script>
 <script src="music.js?v=6"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
