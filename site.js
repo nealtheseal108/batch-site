@@ -1,4 +1,4 @@
-// BatCH site: one page, seven views (Home, History, Roster, Batchillion, Goals, Dues, USAU) switched by the URL hash,
+// BatCH site: one page, eight views (Home, History, Roster, Batchillion, Goals, Dues, USAU, Budget) switched by the URL hash,
 // so the footer music keeps playing between them. Data lives in data.js.
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -49,7 +49,7 @@
   }).join("");
 
   // ---- Views
-  const VIEWS = ["home", "history", "roster", "batchillion", "goals", "dues", "usau"];
+  const VIEWS = ["home", "history", "roster", "batchillion", "goals", "dues", "usau", "budget"];
   const header = document.querySelector("header.jersey");
   function show(first) {
     const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
@@ -60,6 +60,13 @@
     // a new view starts at its top: if the reader had scrolled past the header, bring the tabs back up
     if (!first) { const top = header.offsetHeight; if (window.scrollY > top) window.scrollTo(0, top); }
   }
+  // the budget board (same site, in a frame) reports its height so it sits in the card without its own scrollbar
+  const budgetFrame = $("#budgetFrame");
+  window.addEventListener("message", (e) => {
+    if (e.origin !== location.origin || !budgetFrame || e.source !== budgetFrame.contentWindow) return;
+    const h = +(e.data && e.data.budgetHeight);
+    if (h > 0) budgetFrame.style.height = Math.ceil(h) + "px";
+  });
   window.addEventListener("hashchange", () => show(false));
   show(true);
 })();

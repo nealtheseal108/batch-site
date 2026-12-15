@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800;900&family=Bitter:ital,wght@1,700;1,800&family=Saira+Extra+Condensed:wght@700;800&family=Barlow:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <!-- one dogwood (NC state flower) drawing, reused for the header flower and the corner flowers -->
@@ -63,6 +63,7 @@
   <a href="#goals" data-view="goals">Goals</a>
   <a href="#dues" data-view="dues">Dues</a>
   <a href="#usau" data-view="usau">USAU</a>
+  <a href="#budget" data-view="budget">Budget</a>
 </nav>
 
 <main class="stage site">
@@ -240,6 +241,13 @@
     <p class="hint small-note">Sources: <a class="linkish" href="https://usaultimate.org/college/guidelines-and-registration/">USAU College Guidelines &amp; Registration</a>, <a class="linkish" href="https://usaultimate.org/membership/">USAU Membership</a>, <a class="linkish" href="https://usaultimate.org/wp-content/uploads/2020/12/2027-College-Eligibility-Guidelines.pdf">2027 College Eligibility Guidelines</a>.</p>
   </section>
 
+  <!-- BUDGET: the season budget board, password-locked (officers only) -->
+  <section class="view card" id="view-budget" data-view="budget" aria-labelledby="budgetTitle">
+    <p class="kicker">Budget</p>
+    <h2 class="prompt" id="budgetTitle">Where the <em>money</em> goes.</h2>
+    <iframe class="budget-embed" id="budgetFrame" title="BatCH budget board" loading="lazy" src="budget-board.html?embed"></iframe>
+  </section>
+
 </main>
 
 <footer class="foot">
@@ -269,7 +277,7 @@
 <div id="ythost" aria-hidden="true"></div>
 
 <script src="data.js?v=5"></script>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 <script src="config.js?v=5"></script>
 <script src="music.js?v=6"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
