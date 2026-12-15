@@ -169,9 +169,10 @@ footer a{color:var(--accent)}
           <span class="cur mono" id="dues-cur">$75</span>
         </div>
         <input type="range" id="dues" min="0" max="300" step="5" value="75">
-        <div class="breakeven">Break-even is <b id="be">—</b>/player/sem at this slate. Dues collected/yr: <b id="dues-total" class="mono">—</b> (× 2 semesters).</div>
+        <div class="breakeven">Break-even is <b id="be">—</b>/player/sem at this slate. Dues collected/yr: <b id="dues-total" class="mono">—</b> (fall payers + spring payers).</div>
       </div>
-      <div class="num-field"><label for="players">Players</label><input type="number" id="players" value="25" min="1" step="1"></div>
+      <div class="num-field"><label for="fallp">Fall payers</label><input type="number" id="fallp" value="27" min="0" step="1"></div>
+      <div class="num-field"><label for="springp">Spring payers</label><input type="number" id="springp" value="25" min="0" step="1"></div>
       <div class="num-field"><label for="bal">Start balance</label><input type="number" id="bal" value="2241" step="1"></div>
       <div class="num-field"><label for="cap">Reimb / sem.</label><input type="number" id="cap" value="1800" min="1800" max="2500" step="50"></div>
     </div>
@@ -214,7 +215,7 @@ const DATA=[
  {n:"Bare Bones",s:"F",d:"Oct 3–4",loc:"Charlotte, NC",dr:"2h13",fee:350,lod:332.35,oth:0,go:1,b:"paid",note:"paid · 3 hotel rooms $332.35 (paid by a player, owed back)"},
  {n:"Fall Easterns",s:"F",d:"Oct 16–18",loc:"Wilmington, NC",dr:"2h31",fee:450,lod:1440.75,oth:0,go:1,b:"paid",note:"paid · Airbnb $1,440.75"},
  {n:"DUFF's Hucksgiving",s:"F",d:"Nov 14–15",loc:"Davidson, NC",dr:"2h39",fee:215,lod:315,oth:0,go:1,b:"paid",note:"fee paid Nov 13 · lodging est. $290–340 (no bank record yet)"},
- {n:"Brickyard Brawl",s:"F",d:"Oct 3–4",loc:"Raleigh, NC",dr:"39 min",fee:450,lod:0,oth:0,go:0,note:"cancelled · $450 fee paid Aug 26, refund requested"},
+ {n:"Brickyard Brawl",s:"F",d:"Oct 3–4",loc:"Raleigh, NC",dr:"39 min",fee:450,lod:0,oth:0,go:0,note:"cancelled · $450 fee paid Aug 26, refunded Oct 6"},
  {n:"Carolina Kickoff",s:"S",d:"Jan 30–31",loc:"Chapel Hill (home)",dr:"~0",fee:550,lod:0,oth:50,go:1,note:"home · $550 fee (refunded if cancelled)"},
  {n:"Commonwealth Cup",s:"S",d:"Late Feb",loc:"Axton, VA",dr:"2h00",fee:595,lod:550,oth:50,go:1,note:"1 night · great option: Airbnb $600, 14 min from fields"},
  {n:"Atlantic Coast Open",s:"S",d:"Mid Mar",loc:"Axton, VA",dr:"1h45",fee:595,lod:550,oth:50,go:1,b:"lock",rank:"strong",note:"competitive 4th · Men's A ($495 dev option)"},
@@ -224,17 +225,18 @@ const DATA=[
  {n:"Sectionals (AC Dev)",s:"S",d:"Mid Apr",loc:"Axton, VA",dr:"1h50",fee:500,lod:550,oth:50,go:1,b:"lock",note:"series · 1 night (≤2h15)"},
  {n:"Regionals (AC D-1)",s:"S",d:"Early May",loc:"Glen Allen, VA",dr:"3h00",fee:500,lod:1100,oth:50,go:1,b:"lock",rank:"seeded",note:"series · qualified"}
 ];
-const SPON=[{n:"Techsoft (spring)"},{n:"Ky's dad"},{n:"KHOT Attorneys"},{n:"Batch Bash (hosting profit)"},{n:"Prospect 1",p:1},{n:"Prospect 2",p:1},{n:"Prospect 3",p:1},{n:"Prospect 4",p:1}];
-const SPON_DEFAULT=[1000,500,500,500,0,0,0,0];
-const KEY="batch-budget-v5";
+const SPON=[{n:"Techsoft (spring)"},{n:"Furthering, fall (Ky's dad) · paid Nov 1"},{n:"Furthering, spring · due Jan"},{n:"KHOT Attorneys"},{n:"Batch Bash (hosting profit)"},{n:"Prospect 1",p:1},{n:"Prospect 2",p:1},{n:"Prospect 3",p:1},{n:"Prospect 4",p:1}];
+const SPON_DEFAULT=[1000,1250,1750,500,500,0,0,0,0];
+const KEY="batch-budget-v6";
 const $=id=>document.getElementById(id);
 const usd=n=>"$"+n.toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const money=n=>(n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString();
 
 let state;
+const defaults=()=>({go:DATA.map(t=>t.go),dues:65,fallp:27,springp:25,bal:2241,spon:SPON_DEFAULT.slice(),cap:3250});
 function load(){
   let saved=null; try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  state=saved||{go:DATA.map(t=>t.go),dues:65,players:34,bal:2241,spon:SPON_DEFAULT.slice(),cap:3250};
+  state=saved||defaults();
   if(!Array.isArray(state.go)||state.go.length!==DATA.length)state.go=DATA.map(t=>t.go);
   if(!Array.isArray(state.spon)||state.spon.length!==SPON.length)state.spon=SPON_DEFAULT.slice();
 }
@@ -269,7 +271,7 @@ function render(){
 function compute(){
   let fall=0,spring=0;
   DATA.forEach((t,i)=>{if(state.go[i]){const c=t.fee+t.lod+t.oth;t.s==="F"?fall+=c:spring+=c;}});
-  const cap=+state.cap||0, players=+state.players||0, dues=(+state.dues||0)*players*2;
+  const cap=+state.cap||0, payers=(+state.fallp||0)+(+state.springp||0), dues=(+state.dues||0)*payers;
   const spon=state.spon.reduce((a,b)=>a+(+b||0),0), bal=+state.bal||0;
   const reimb=cap*2;
   const cost=fall+spring;
@@ -282,12 +284,12 @@ function compute(){
   $("c-count").textContent=nSel+" tournament"+(nSel!==1?"s":"")+" selected";
   $("c-reimb").textContent=money(reimb);
   $("c-in").textContent=money(dues+spon);
-  $("c-innote").textContent="$"+(+state.dues||0)+"/player/sem × 2 sems + sponsors";
+  $("c-innote").textContent="$"+(+state.dues||0)+"/player/sem × "+(+state.fallp||0)+" fall + "+(+state.springp||0)+" spring payers + sponsors";
   const sc=$("c-surplus"); sc.textContent=money(surplus);
   sc.className="val mono "+(surplus>=0?"pos":"neg");
   $("c-status").textContent=(surplus>=0?"growing savings":"drawing down")+" · ends at "+money(bal+surplus);
   const card=$("c-surplus-card"); card.className="card hero "+(surplus>=0?"state-pos":"state-neg");
-  const be=(cost-spon-reimb)/((players||1)*2);
+  const be=(cost-spon-reimb)/(payers||1);
   $("be").textContent="$"+Math.max(0,Math.ceil(be))+"";
   $("dues-total").textContent=money(dues);
   $("dues-cur").textContent="$"+(+state.dues||0);
@@ -296,18 +298,18 @@ function compute(){
 }
 function bind(){
   $("dues").addEventListener("input",e=>{state.dues=+e.target.value;save();compute()});
-  [["players","players"],["bal","bal"],["cap","cap"]].forEach(([id,k])=>{
+  [["fallp","fallp"],["springp","springp"],["bal","bal"],["cap","cap"]].forEach(([id,k])=>{
     $(id).addEventListener("input",e=>{state[k]=+e.target.value;save();compute()});
   });
   $("reset").addEventListener("click",()=>{
     try{localStorage.removeItem(KEY)}catch(e){}
-    state={go:DATA.map(t=>t.go),dues:75,players:25,bal:2241,spon:SPON_DEFAULT.slice(),cap:1800};
-    $("dues").value=75;$("players").value=25;$("bal").value=2241;$("cap").value=1800;
+    state=defaults();fill();
     save();render();renderSpon();compute();
   });
 }
 load();
-$("dues").value=state.dues;$("players").value=state.players;$("bal").value=state.bal;$("cap").value=state.cap;
+function fill(){$("dues").value=state.dues;$("fallp").value=state.fallp;$("springp").value=state.springp;$("bal").value=state.bal;$("cap").value=state.cap;}
+fill();
 render();renderSpon();bind();compute();
 </script>
 </body>
