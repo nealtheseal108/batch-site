@@ -27,7 +27,7 @@ const page = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>yardline: BatCH game stats</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 role=%22img%22 aria-label=%22yardline%22%3E%3Cpath fill=%22%232a8552%22 d=%22M0 0h64v64H0z%22/%3E%3Cpath fill=%22%236fc191%22 d=%22M7 0h2v64H7zM19 0h2v64h-2zM31 0h2v64h-2zM43 0h2v64h-2zM55 0h2v64h-2z%22/%3E%3Cpath fill=%22%232a8552%22 stroke=%22%23000%22 stroke-width=%225%22 stroke-linejoin=%22round%22 d=%22M6 32Q32 5 58 32Q32 59 6 32Z%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%229.5%22/%3E%3Ccircle cx=%2235.6%22 cy=%2228.4%22 r=%222.6%22 fill=%22%236fc191%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22 role=%22img%22 aria-label=%22yardline%22%3E%3Cpath fill=%22%232a8552%22 d=%22M0 0h64v64H0z%22/%3E%3Cpath fill=%22%236fc191%22 d=%22M7 0h2v64H7zM19 0h2v64h-2zM31 0h2v64h-2zM43 0h2v64h-2zM55 0h2v64h-2z%22/%3E%3Cpath fill=%22%232a8552%22 stroke=%22%23000%22 stroke-width=%223.6%22 stroke-linejoin=%22round%22 d=%22M14 32Q32 13.5 50 32Q32 50.5 14 32Z%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%225.6%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@800&family=Saira+Extra+Condensed:wght@800&family=Barlow:wght@400;600;700&display=swap">
@@ -52,7 +52,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--carolina);outli
 </head>
 <body>
 <main class="lock">
-  <div class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path fill="#2a8552" d="M0 0h64v64H0z"/><path fill="#6fc191" d="M7 0h2v64H7zM19 0h2v64h-2zM31 0h2v64h-2zM43 0h2v64h-2zM55 0h2v64h-2z"/><path fill="#2a8552" stroke="#000" stroke-width="5" stroke-linejoin="round" d="M6 32Q32 5 58 32Q32 59 6 32Z"/><circle cx="32" cy="32" r="9.5"/><circle cx="35.6" cy="28.4" r="2.6" fill="#6fc191"/></svg><b>yardline</b></div>
+  <div class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path fill="#2a8552" d="M0 0h64v64H0z"/><path fill="#6fc191" d="M7 0h2v64H7zM19 0h2v64h-2zM31 0h2v64h-2zM43 0h2v64h-2zM55 0h2v64h-2z"/><path fill="#2a8552" stroke="#000" stroke-width="3.6" stroke-linejoin="round" d="M14 32Q32 13.5 50 32Q32 50.5 14 32Z"/><circle cx="32" cy="32" r="5.6"/></svg><b>yardline</b></div>
   <h1>BatCH game stats</h1>
   <p>Team only. Enter the stats password.</p>
   <form id="f" autocomplete="off">
